@@ -5,6 +5,7 @@ import { captcha } from "better-auth/plugins";
 import { db } from "@/db";
 import { users, sessions, accounts, verifications } from "@/db/schema";
 import { sendEmail } from "@/lib/email";
+import {escapeHtml} from "@/lib/email";
 
 export const auth = betterAuth({
   database: drizzleAdapter(db, {
@@ -28,7 +29,7 @@ export const auth = betterAuth({
         html: `
           <div style="font-family: sans-serif; max-width: 520px; margin: 0 auto;">
             <h2>Redefinir sua senha</h2>
-            <p>Olá, ${user.name}. Recebemos um pedido para alterar a senha da sua conta.</p>
+            <p>Olá, ${escapeHtml(user.name)}. Recebemos um pedido para alterar a senha da sua conta.</p>
             <p style="margin: 24px 0;">
               <a href="${url}" style="background: #0f172a; color: #ffffff; padding: 12px 20px; text-decoration: none; border-radius: 6px; display: inline-block;">
                 Criar nova senha
@@ -53,7 +54,7 @@ export const auth = betterAuth({
         html: `
           <div style="font-family: sans-serif; max-width: 520px; margin: 0 auto;">
             <h2>Bem-vindo(a) à plataforma!</h2>
-            <p>Olá, ${user.name}. Clique no botão abaixo para confirmar seu e-mail e liberar seu acesso:</p>
+            <p>Olá, ${escapeHtml(user.name)}. Clique no botão abaixo para confirmar seu e-mail e liberar seu acesso:</p>
             <p style="margin: 24px 0;">
               <a href="${url}" style="background: #0f172a; color: #ffffff; padding: 12px 20px; text-decoration: none; border-radius: 6px; display: inline-block;">
                 Confirmar meu e-mail

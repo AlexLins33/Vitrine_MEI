@@ -1,5 +1,6 @@
 import { requireRole } from "@/modules/auth/guards";
 import { PanelHeader } from "@/components/panel-header";
+export const instant = false;
 
 export default async function EmpreendedorLayout({
   children,

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getServerSession } from "@/modules/auth/guards";
+export const instant = false;
 
 export default async function AuthLayout({
   children,
