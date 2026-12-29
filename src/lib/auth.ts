@@ -8,6 +8,10 @@ import { sendEmail } from "@/lib/email";
 import {escapeHtml} from "@/lib/email";
 
 export const auth = betterAuth({
+  trustedOrigins: [
+    "http://localhost:3000",
+    "http://100.80.207.92:3000", // Mesmo IP do Tailscale do notebook + porta 3000
+  ],
   database: drizzleAdapter(db, {
     provider: "pg",
     schema: {
